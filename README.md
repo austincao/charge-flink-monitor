@@ -19,6 +19,8 @@
 - Dashboard：查看 KPI、站点负载、告警、桩状态
 
 > 适合有后端/SaaS经验的人学习 Flink。你可以把它理解成“充电 SaaS 的实时计算侧最小闭环”。
+<img width="867" height="774" alt="image" src="https://github.com/user-attachments/assets/a8890aae-a4d7-4578-a5ef-4a3eb04bfa5f" />
+
 
 ---
 
