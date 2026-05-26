@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>学习站 · 站点导航</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg0: #0b1020;
+        --bg1: #141b33;
+        --glass: rgba(255, 255, 255, 0.07);
+        --glass-border: rgba(255, 255, 255, 0.14);
+        --ink: #f4f6fb;
+        --muted: #a8b3cf;
+        --accent: #7dd3fc;
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "DM Sans", "Noto Sans SC", "PingFang SC", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse 80% 50% at 10% -10%, rgba(99, 102, 241, 0.45), transparent 55%),
+          radial-gradient(ellipse 60% 40% at 90% 0%, rgba(236, 72, 153, 0.35), transparent 50%),
+          radial-gradient(ellipse 50% 60% at 50% 100%, rgba(34, 211, 238, 0.2), transparent 55%),
+          linear-gradient(165deg, var(--bg0), var(--bg1) 45%, #0f1628);
+        overflow-x: hidden;
+      }
+
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(80px);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .orb-a {
+        width: 320px;
+        height: 320px;
+        background: #6366f1;
+        top: -80px;
+        left: -60px;
+        opacity: 0.35;
+      }
+
+      .orb-b {
+        width: 280px;
+        height: 280px;
+        background: #ec4899;
+        top: 40%;
+        right: -80px;
+        opacity: 0.28;
+      }
+
+      .orb-c {
+        width: 240px;
+        height: 240px;
+        background: #22d3ee;
+        bottom: -40px;
+        left: 30%;
+        opacity: 0.22;
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 48px 24px 64px;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(125, 211, 252, 0.12);
+        border: 1px solid rgba(125, 211, 252, 0.25);
+        font-size: 0.8rem;
+        color: var(--accent);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        background: linear-gradient(120deg, #fff 0%, #c7d2fe 40%, #fbcfe8 80%, #a5f3fc 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .subtitle {
+        margin: 12px auto 0;
+        max-width: 520px;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.55;
+      }
+
+      .search-wrap {
+        max-width: 560px;
+        margin: 32px auto 40px;
+      }
+
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 20px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(16px);
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+
+      .search:focus-within {
+        border-color: rgba(125, 211, 252, 0.55);
+        box-shadow: 0 0 0 4px rgba(125, 211, 252, 0.12), var(--shadow);
+      }
+
+      .search svg {
+        flex-shrink: 0;
+        color: var(--accent);
+      }
+
+      .search input {
+        flex: 1;
+        border: 0;
+        outline: none;
+        font-size: 1.05rem;
+        background: transparent;
+        color: var(--ink);
+        font-family: inherit;
+      }
+
+      .search input::placeholder {
+        color: #6b7a99;
+      }
+
+      .search-hint {
+        margin-top: 10px;
+        text-align: center;
+        font-size: 0.8rem;
+        color: #6b7a99;
+      }
+
+      .grid-section {
+        margin-bottom: 36px;
+      }
+
+      .grid-section.hidden-sec {
+        display: none;
+      }
+
+      .sec-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .sec-icon {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        font-size: 1.25rem;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+      }
+
+      .sec-head h2 {
+        margin: 0;
+        font-size: 1.15rem;
+        font-weight: 600;
+      }
+
+      .sec-head p {
+        margin: 2px 0 0;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        display: block;
+        padding: 18px 18px 16px;
+        border-radius: 16px;
+        text-decoration: none;
+        color: inherit;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+        transition: transform 0.2s, border-color 0.2s, background 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.25s;
+        background: linear-gradient(135deg, var(--card-glow, rgba(99, 102, 241, 0.15)), transparent 60%);
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.11);
+      }
+
+      .card:hover::before {
+        opacity: 1;
+      }
+
+      .card.hidden {
+        display: none;
+      }
+
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        position: relative;
+      }
+
+      .card-emoji {
+        font-size: 1.6rem;
+        line-height: 1;
+      }
+
+      .card-path {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: #7c8aad;
+        background: rgba(0, 0, 0, 0.25);
+        padding: 4px 8px;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+
+      .card-title {
+        margin: 12px 0 6px;
+        font-size: 1.08rem;
+        font-weight: 600;
+        color: #fff;
+        position: relative;
+      }
+
+      .card-desc {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.45;
+        position: relative;
+      }
+
+      .card-tag {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 500;
+        background: var(--tag-bg, rgba(99, 102, 241, 0.2));
+        color: var(--tag-fg, #a5b4fc);
+        position: relative;
+      }
+
+      .empty {
+        display: none;
+        text-align: center;
+        padding: 48px 24px;
+        border-radius: 20px;
+        background: var(--glass);
+        border: 1px dashed var(--glass-border);
+        color: var(--muted);
+      }
+
+      .empty.show {
+        display: block;
+      }
+
+      footer {
+        margin-top: 48px;
+        text-align: center;
+        font-size: 0.82rem;
+        color: #5f6b88;
+      }
+
+      footer code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        color: #8b9bc7;
+      }
+
+      @media (max-width: 640px) {
+        .wrap {
+          padding-top: 32px;
+        }
+
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb orb-a" aria-hidden="true"></div>
+    <div class="orb orb-b" aria-hidden="true"></div>
+    <div class="orb orb-c" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header>
+        <div class="badge">ECS · 静态学习站</div>
+        <h1>一站直达所有页面</h1>
+        <p class="subtitle">
+          教程、Guide、业务架构与数学演示都收在这里。搜索或点卡片即可打开，不必记路径。
+        </p>
+      </header>
+
+      <div class="search-wrap">
+        <form class="search" role="search" onsubmit="return false;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+              fill="currentColor"
+            />
+          </svg>
+          <input
+            id="q"
+            type="search"
+            placeholder="搜索站点名称、路径或关键词…"
+            autocomplete="off"
+            autofocus
+          />
+        </form>
+        <p class="search-hint">支持中文与英文关键词，例如 netty、英语、三角板</p>
+      </div>
+
+      <div id="empty" class="empty">没有匹配的站点，换个关键词试试</div>
+
+
+      <section class="grid-section" data-section="tutorial">
+        <div class="sec-head">
+          <div class="sec-icon">📚</div>
+          <div>
+            <h2>教程与练习</h2>
+            <p>入门实验与日常复习</p>
+          </div>
+        </div>
+        <div class="cards">
+          <a
+            class="card"
+            href="/html-tutor/"
+            style="--card-glow: rgba(251, 191, 36, 0.2); --tag-bg: rgba(251, 191, 36, 0.18); --tag-fg: #fcd34d"
+            data-keywords="html 教程 实验室 前端 网页"
+          >
+            <div class="card-top">
+              <span class="card-emoji">🧪</span>
+              <span class="card-path">/html-tutor/</span>
+            </div>
+            <div class="card-title">HTML 小小实验室</div>
+            <p class="card-desc">HTML 入门互动教程与动手实验</p>
+            <span class="card-tag">前端入门</span>
+          </a>
+          <a
+            class="card"
+            href="/learn-words/"
+            style="--card-glow: rgba(52, 211, 153, 0.2); --tag-bg: rgba(52, 211, 153, 0.18); --tag-fg: #6ee7b7"
+            data-keywords="英语 单词 复习 七年级 北京版 learn words"
+          >
+            <div class="card-top">
+              <span class="card-emoji">🔤</span>
+              <span class="card-path">/learn-words/</span>
+            </div>
+            <div class="card-title">七年级英语复习助手</div>
+            <p class="card-desc">北京版全量单词复习（全量版）</p>
+            <span class="card-tag">词汇</span>
+          </a>
+        </div>
+      </section>
+
+
+      <section class="grid-section" data-section="guide">
+        <div class="sec-head">
+          <div class="sec-icon">⚡</div>
+          <div>
+            <h2>技术 Guide</h2>
+            <p>框架与实战长文指南</p>
+          </div>
+        </div>
+        <div class="cards">
+          <a
+            class="card"
+            href="/guide/sanyou/"
+            style="--card-glow: rgba(249, 115, 22, 0.22); --tag-bg: rgba(249, 115, 22, 0.18); --tag-fg: #fdba74"
+            data-keywords="java 三友 sanyou spring rocketmq 面试 中间件 源码 知识学习"
+          >
+            <div class="card-top">
+              <span class="card-emoji">☕</span>
+              <span class="card-path">/guide/sanyou/</span>
+            </div>
+            <div class="card-title">Java 知识学习站</div>
+            <p class="card-desc">三友系列文章整理 · 从核心到架构的系统化学习路径（57篇）</p>
+            <span class="card-tag">Java</span>
+          </a>
+          <a
+            class="card"
+            href="/guide/netty/"
+            style="--card-glow: rgba(96, 165, 250, 0.22); --tag-bg: rgba(96, 165, 250, 0.2); --tag-fg: #93c5fd"
+            data-keywords="netty java 网络 异步 nio"
+          >
+            <div class="card-top">
+              <span class="card-emoji">🌐</span>
+              <span class="card-path">/guide/netty/</span>
+            </div>
+            <div class="card-title">Netty 最佳实践</div>
+            <p class="card-desc">完整学习指南</p>
+            <span class="card-tag">Java · IO</span>
+          </a>
+          <a
+            class="card"
+            href="/guide/scrapy/"
+            style="--card-glow: rgba(167, 139, 250, 0.22); --tag-bg: rgba(167, 139, 250, 0.2); --tag-fg: #c4b5fd"
+            data-keywords="scrapy 爬虫 python weibocrawler"
+          >
+            <div class="card-top">
+              <span class="card-emoji">🕷️</span>
+              <span class="card-path">/guide/scrapy/</span>
+            </div>
+            <div class="card-title">Scrapy 实战教程</div>
+            <p class="card-desc">以 weibocrawler 为例</p>
+            <span class="card-tag">Python</span>
+          </a>
+          <a
+            class="card"
+            href="/guide/flink/"
+            style="--card-glow: rgba(244, 114, 182, 0.2); --tag-bg: rgba(244, 114, 182, 0.18); --tag-fg: #f9a8d4"
+            data-keywords="flink 流计算 实时 充电桩 stream"
+          >
+            <div class="card-top">
+              <span class="card-emoji">🌊</span>
+              <span class="card-path">/guide/flink/</span>
+            </div>
+            <div class="card-title">Flink 理论联系实际</div>
+            <p class="card-desc">充电桩实时监控 Demo</p>
+            <span class="card-tag">流处理</span>
+          </a>
+          <a
+            class="card"
+            href="/guide/spring-boot/"
+            style="--card-glow: rgba(74, 222, 128, 0.2); --tag-bg: rgba(74, 222, 128, 0.18); --tag-fg: #86efac"
+            data-keywords="spring boot java 微服务 springboot"
+          >
+            <div class="card-top">
+              <span class="card-emoji">🍃</span>
+              <span class="card-path">/guide/spring-boot/</span>
+            </div>
+            <div class="card-title">Spring Boot 最佳实践</div>
+            <p class="card-desc">完整学习指南</p>
+            <span class="card-tag">Java</span>
+          </a>
+        </div>
+      </section>
+
+
+      <section class="grid-section" data-section="biz">
+        <div class="sec-head">
+          <div class="sec-icon">🏗️</div>
+          <div>
+            <h2>业务与架构</h2>
+            <p>系统展示与后端设计</p>
+          </div>
+        </div>
+        <div class="cards">
+          <a
+            class="card"
+            href="/guide/naas-dmss/"
+            style="--card-glow: rgba(251, 146, 60, 0.2); --tag-bg: rgba(251, 146, 60, 0.18); --tag-fg: #fdba74"
+            data-keywords="vpp 能源 dmss 架构 展示 naas"
+          >
+            <div class="card-top">
+              <span class="card-emoji">⚡</span>
+              <span class="card-path">/guide/naas-dmss/</span>
+            </div>
+            <div class="card-title">VPP / 能源系统</div>
+            <p class="card-desc">功能与架构展示（naas-dmss）</p>
+            <span class="card-tag">能源</span>
+          </a>
+          <a
+            class="card"
+            href="/guide/naas-nef/"
+            style="--card-glow: rgba(45, 212, 191, 0.2); --tag-bg: rgba(45, 212, 191, 0.18); --tag-fg: #5eead4"
+            data-keywords="nef 投资 沙盘 后端 架构 invest"
+          >
+            <div class="card-top">
+              <span class="card-emoji">📊</span>
+              <span class="card-path">/guide/naas-nef/</span>
+            </div>
+            <div class="card-title">naas-nef-invest</div>
+            <p class="card-desc">投资沙盘后端架构指南</p>
+            <span class="card-tag">投资</span>
+          </a>
+        </div>
+      </section>
+
+
+      <section class="grid-section" data-section="math">
+        <div class="sec-head">
+          <div class="sec-icon">📐</div>
+          <div>
+            <h2>数学演示</h2>
+            <p>几何互动可视化</p>
+          </div>
+        </div>
+        <div class="cards">
+          <a
+            class="card"
+            href="/math/triangle-rotation-demo/"
+            style="--card-glow: rgba(250, 204, 21, 0.2); --tag-bg: rgba(250, 204, 21, 0.18); --tag-fg: #fde047"
+            data-keywords="数学 几何 三角板 旋转 平行线 triangle"
+          >
+            <div class="card-top">
+              <span class="card-emoji">📐</span>
+              <span class="card-path">/math/triangle-rotation-demo/</span>
+            </div>
+            <div class="card-title">三角板旋转示意</div>
+            <p class="card-desc">几何旋转与平行线互动演示</p>
+            <span class="card-tag">几何</span>
+          </a>
+        </div>
+      </section>
+
+      <footer>共 10 个站点 · 子路径请保留末尾 <code>/</code></footer>
+    </div>
+
+    <script>
+      const q = document.getElementById("q");
+      const empty = document.getElementById("empty");
+      const cards = [...document.querySelectorAll(".card")];
+      const sections = [...document.querySelectorAll(".grid-section")];
+
+      function filter() {
+        const term = q.value.trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach((el) => {
+          const text = [
+            el.querySelector(".card-title")?.textContent,
+            el.querySelector(".card-desc")?.textContent,
+            el.querySelector(".card-path")?.textContent,
+            el.querySelector(".card-tag")?.textContent,
+            el.dataset.keywords,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          const show = !term || text.includes(term);
+          el.classList.toggle("hidden", !show);
+          if (show) visible += 1;
+        });
+
+        sections.forEach((sec) => {
+          const any = [...sec.querySelectorAll(".card")].some((el) => !el.classList.contains("hidden"));
+          sec.classList.toggle("hidden-sec", !any);
+        });
+
+        empty.classList.toggle("show", visible === 0);
+      }
+
+      q.addEventListener("input", filter);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,156 @@
+{
+  "sections": [
+    {
+      "id": "tutorial",
+      "title": "教程与练习",
+      "subtitle": "入门实验与日常复习",
+      "icon": "📚"
+    },
+    {
+      "id": "guide",
+      "title": "技术 Guide",
+      "subtitle": "框架与实战长文指南",
+      "icon": "⚡"
+    },
+    {
+      "id": "biz",
+      "title": "业务与架构",
+      "subtitle": "系统展示与后端设计",
+      "icon": "🏗️"
+    },
+    {
+      "id": "math",
+      "title": "数学演示",
+      "subtitle": "几何互动可视化",
+      "icon": "📐"
+    },
+    {
+      "id": "misc",
+      "title": "其他页面",
+      "subtitle": "自动发现但尚未补充说明",
+      "icon": "🧭"
+    }
+  ],
+  "sites": {
+    "/html-tutor/": {
+      "section": "tutorial",
+      "order": 10,
+      "emoji": "🧪",
+      "title": "HTML 小小实验室",
+      "desc": "HTML 入门互动教程与动手实验",
+      "tag": "前端入门",
+      "keywords": "html 教程 实验室 前端 网页",
+      "card_glow": "rgba(251, 191, 36, 0.2)",
+      "tag_bg": "rgba(251, 191, 36, 0.18)",
+      "tag_fg": "#fcd34d"
+    },
+    "/learn-words/": {
+      "section": "tutorial",
+      "order": 20,
+      "emoji": "🔤",
+      "title": "七年级英语复习助手",
+      "desc": "北京版全量单词复习（全量版）",
+      "tag": "词汇",
+      "keywords": "英语 单词 复习 七年级 北京版 learn words",
+      "card_glow": "rgba(52, 211, 153, 0.2)",
+      "tag_bg": "rgba(52, 211, 153, 0.18)",
+      "tag_fg": "#6ee7b7"
+    },
+    "/guide/sanyou/": {
+      "section": "guide",
+      "order": 5,
+      "emoji": "☕",
+      "title": "Java 知识学习站",
+      "desc": "三友系列文章整理 · 从核心到架构的系统化学习路径（57篇）",
+      "tag": "Java",
+      "keywords": "java 三友 sanyou spring rocketmq 面试 中间件 源码 知识学习",
+      "card_glow": "rgba(249, 115, 22, 0.22)",
+      "tag_bg": "rgba(249, 115, 22, 0.18)",
+      "tag_fg": "#fdba74"
+    },
+    "/guide/netty/": {
+      "section": "guide",
+      "order": 10,
+      "emoji": "🌐",
+      "title": "Netty 最佳实践",
+      "desc": "完整学习指南",
+      "tag": "Java · IO",
+      "keywords": "netty java 网络 异步 nio",
+      "card_glow": "rgba(96, 165, 250, 0.22)",
+      "tag_bg": "rgba(96, 165, 250, 0.2)",
+      "tag_fg": "#93c5fd"
+    },
+    "/guide/scrapy/": {
+      "section": "guide",
+      "order": 20,
+      "emoji": "🕷️",
+      "title": "Scrapy 实战教程",
+      "desc": "以 weibocrawler 为例",
+      "tag": "Python",
+      "keywords": "scrapy 爬虫 python weibocrawler",
+      "card_glow": "rgba(167, 139, 250, 0.22)",
+      "tag_bg": "rgba(167, 139, 250, 0.2)",
+      "tag_fg": "#c4b5fd"
+    },
+    "/guide/flink/": {
+      "section": "guide",
+      "order": 30,
+      "emoji": "🌊",
+      "title": "Flink 理论联系实际",
+      "desc": "充电桩实时监控 Demo",
+      "tag": "流处理",
+      "keywords": "flink 流计算 实时 充电桩 stream",
+      "card_glow": "rgba(244, 114, 182, 0.2)",
+      "tag_bg": "rgba(244, 114, 182, 0.18)",
+      "tag_fg": "#f9a8d4"
+    },
+    "/guide/spring-boot/": {
+      "section": "guide",
+      "order": 40,
+      "emoji": "🍃",
+      "title": "Spring Boot 最佳实践",
+      "desc": "完整学习指南",
+      "tag": "Java",
+      "keywords": "spring boot java 微服务 springboot",
+      "card_glow": "rgba(74, 222, 128, 0.2)",
+      "tag_bg": "rgba(74, 222, 128, 0.18)",
+      "tag_fg": "#86efac"
+    },
+    "/guide/naas-dmss/": {
+      "section": "biz",
+      "order": 10,
+      "emoji": "⚡",
+      "title": "VPP / 能源系统",
+      "desc": "功能与架构展示（naas-dmss）",
+      "tag": "能源",
+      "keywords": "vpp 能源 dmss 架构 展示 naas",
+      "card_glow": "rgba(251, 146, 60, 0.2)",
+      "tag_bg": "rgba(251, 146, 60, 0.18)",
+      "tag_fg": "#fdba74"
+    },
+    "/guide/naas-nef/": {
+      "section": "biz",
+      "order": 20,
+      "emoji": "📊",
+      "title": "naas-nef-invest",
+      "desc": "投资沙盘后端架构指南",
+      "tag": "投资",
+      "keywords": "nef 投资 沙盘 后端 架构 invest",
+      "card_glow": "rgba(45, 212, 191, 0.2)",
+      "tag_bg": "rgba(45, 212, 191, 0.18)",
+      "tag_fg": "#5eead4"
+    },
+    "/math/triangle-rotation-demo/": {
+      "section": "math",
+      "order": 10,
+      "emoji": "📐",
+      "title": "三角板旋转示意",
+      "desc": "几何旋转与平行线互动演示",
+      "tag": "几何",
+      "keywords": "数学 几何 三角板 旋转 平行线 triangle",
+      "card_glow": "rgba(250, 204, 21, 0.2)",
+      "tag_bg": "rgba(250, 204, 21, 0.18)",
+      "tag_fg": "#fde047"
+    }
+  }
+}

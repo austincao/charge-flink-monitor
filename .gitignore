@@ -1,0 +1,25 @@
+.DS_Store
+target/
+*.class
+*.log
+.idea/
+.vscode/
+.env
+.env.local
+.env.*.local
+node_modules/
+__pycache__/
+.pytest_cache/
+
+# Runtime / debug artifacts (must not be committed)
+flink-checkpoints/
+.playwright-mcp/
+postgres_data/
+
+# Secrets & keys
+*.pem
+*.key
+*.p12
+*.jks
+credentials.json
+secrets.json

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>充电桩实时监控大盘</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Apache Flink Streaming Demo</p>
+        <h1>充电桩实时监控大盘</h1>
+        <p class="subtitle">Kafka → Flink → PostgreSQL → API → Dashboard</p>
+      </div>
+      <div class="toolbar">
+        <label>
+          API
+          <input id="apiBase" value="http://localhost:8000" />
+        </label>
+        <button id="refreshBtn">立即刷新</button>
+        <span id="lastUpdated" class="muted">等待数据...</span>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpis"></section>
+
+    <main class="main-grid">
+      <section class="panel wide">
+        <div class="panel-header">
+          <div>
+            <h2>站点总功率趋势</h2>
+            <p>Flink 1分钟事件时间窗口聚合</p>
+          </div>
+          <select id="stationFilter">
+            <option value="">全部站点</option>
+          </select>
+        </div>
+        <canvas id="powerChart" height="220"></canvas>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>站点分布</h2>
+            <p>按经纬度做归一化展示</p>
+          </div>
+        </div>
+        <div id="stationMap" class="map"></div>
+      </section>
+
+      <section class="panel wide">
+        <div class="panel-header">
+          <div>
+            <h2>站点实时概览</h2>
+            <p>每站最近一个窗口指标</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>站点</th>
+                <th>城市</th>
+                <th>桩数</th>
+                <th>充电</th>
+                <th>故障</th>
+                <th>功率(kW)</th>
+                <th>最高温度</th>
+                <th>窗口</th>
+              </tr>
+            </thead>
+            <tbody id="stationTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>最近告警</h2>
+            <p>Flink keyed state / timer 输出</p>
+          </div>
+        </div>
+        <div id="alerts" class="alerts"></div>
+      </section>
+
+      <section class="panel full">
+        <div class="panel-header">
+          <div>
+            <h2>充电桩状态墙</h2>
+            <p>一个点代表一个充电桩，颜色代表最新状态</p>
+          </div>
+        </div>
+        <div id="pileWall" class="pile-wall"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
